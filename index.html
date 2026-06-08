@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Hunter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Hunter game" role="img"></canvas>
+
+      <section class="hud" aria-label="Game status">
+        <div class="meter">
+          <span>HP</span>
+          <div class="hp-track"><div id="hpBar" class="hp-fill"></div></div>
+          <strong id="hpText">100</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Weapon</span>
+          <strong id="weaponText">Iron Knife</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Kills</span>
+          <strong id="killsText">0 / 5</strong>
+        </div>
+      </section>
+
+      <button class="stop-button hidden" id="stopButton" type="button">Pause</button>
+
+      <section class="overlay" id="startOverlay">
+        <h1 class="horror-title">Hunter</h1>
+        <p>Move through the moonlit road, fight werewolves, collect blood packs, and upgrade from cold weapons to firearms.</p>
+        <section class="setup-choice">
+          <h2>Choose Your Hunter</h2>
+          <div class="choice-grid" id="hunterChoices">
+            <button class="choice selected" type="button" data-hunter="farmer" aria-label="Farmer hunter">
+              <span class="hunter-figure farmer-figure"></span>
+              <strong>Crazy Farmer</strong><span>Cigar & farm hat</span>
+            </button>
+            <button class="choice" type="button" data-hunter="soldier" aria-label="Soldier hunter">
+              <span class="hunter-figure soldier-figure"></span>
+              <strong>Intense Soldier</strong><span>Helmet & camouflage</span>
+            </button>
+            <button class="choice" type="button" data-hunter="robot" aria-label="Robot hunter">
+              <span class="hunter-figure robot-figure"></span>
+              <strong>Steel Phantom</strong><span>Cool armored hunter</span>
+            </button>
+            <button class="choice" type="button" data-hunter="agent" aria-label="Female agent hunter">
+              <span class="hunter-figure agent-figure"></span>
+              <strong>Shadow Agent</strong><span>Elite field operative</span>
+            </button>
+          </div>
+        </section>
+        <section class="setup-choice">
+          <h2>Choose Your Hunting Area</h2>
+          <div class="choice-grid" id="areaChoices">
+            <button class="choice selected" type="button" data-area="city" aria-label="City hunting area">
+              <span class="area-picture city-picture"></span>
+              <strong>Danger City</strong><span>Neon streets</span>
+            </button>
+            <button class="choice" type="button" data-area="forest" aria-label="Forest hunting area">
+              <span class="area-picture forest-picture"></span>
+              <strong>Cursed Forest</strong><span>Moonlit woods</span>
+            </button>
+            <button class="choice" type="button" data-area="highway" aria-label="Highway hunting area">
+              <span class="area-picture highway-picture"></span>
+              <strong>Dead Highway</strong><span>Open night road</span>
+            </button>
+            <button class="choice" type="button" data-area="desert" aria-label="Desert hunting area">
+              <span class="area-picture desert-picture"></span>
+              <strong>Blood Desert</strong><span>Dust & moonlight</span>
+            </button>
+          </div>
+        </section>
+        <div class="control-guide" aria-label="Game controls">
+          <div><strong>A / D · ← / →</strong><span>Move</span></div>
+          <div><strong>J</strong><span>Attack</span></div>
+          <div><strong>Space</strong><span>Jump</span></div>
+        </div>
+        <button id="startButton" type="button">Start Hunt</button>
+      </section>
+
+      <section class="overlay hidden" id="gameOverOverlay">
+        <h1>Game Over</h1>
+        <p id="finalStats">You survived the night.</p>
+        <button id="restartButton" type="button">Try Again</button>
+      </section>
+
+      <section class="overlay hidden" id="victoryOverlay">
+        <h1>Congratulations!</h1>
+        <p id="victoryStats">You defeated the final Machine Wolf and finished the game.</p>
+        <button id="victoryRestartButton" type="button">Hunt Again</button>
+      </section>
+
+      <section class="overlay hidden" id="pauseOverlay">
+        <h1>Paused</h1>
+        <p>The hunt is paused.</p>
+        <div class="overlay-actions">
+          <button id="continueButton" type="button">Continue</button>
+          <button id="pauseRestartButton" type="button">Restart</button>
+          <button id="homeButton" type="button">Home</button>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
